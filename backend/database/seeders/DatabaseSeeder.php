@@ -312,7 +312,7 @@ class DatabaseSeeder extends Seeder
         Experience::create([
             'company' => 'Bengkel Motor Sempoeloer',
             'role' => 'Pengembang Aplikasi Mobile & Backend (Freelance)',
-            'type' => 'Work',
+            'type' => 'Freelance',
             'location' => 'Purwokerto, Indonesia',
             'start_date' => '2026-06-01',
             'end_date' => '2026-08-31',

@@ -11,6 +11,8 @@ import {
   ArrowRight,
   Image as ImageIcon,
   CheckCircle2,
+  Search,
+  Check,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useToast } from '../../contexts/ToastContext';
@@ -23,6 +25,11 @@ const ProjectsAdmin = () => {
   const [saving, setSaving] = useState(false);
   const [uploadingImages, setUploadingImages] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [skillCategories, setSkillCategories] = useState([]);
+  const [skillSearch, setSkillSearch] = useState('');
+  const [newSkillName, setNewSkillName] = useState('');
+  const [newSkillCategoryId, setNewSkillCategoryId] = useState('');
+  const [creatingSkill, setCreatingSkill] = useState(false);
 
   const fileInputRef = useRef(null);
 
@@ -39,6 +46,7 @@ const ProjectsAdmin = () => {
     is_published: true,
     sort_order: 0,
     images: [],
+    skill_ids: [],
   });
 
   const fetchProjects = async () => {
@@ -52,8 +60,22 @@ const ProjectsAdmin = () => {
     }
   };
 
+  const fetchSkills = async () => {
+    try {
+      const res = await api.get('/admin/skills');
+      const categories = res.data.data || [];
+      setSkillCategories(categories);
+      if (categories.length > 0) {
+        setNewSkillCategoryId((prev) => prev || String(categories[0].id));
+      }
+    } catch {
+      addToast('Gagal memuat daftar skill', 'error');
+    }
+  };
+
   useEffect(() => {
     fetchProjects();
+    fetchSkills();
   }, []);
 
   const handleOpenModal = (project = null) => {
@@ -79,6 +101,7 @@ const ProjectsAdmin = () => {
               sort_order: img.sort_order || idx + 1,
             }))
           : [],
+        skill_ids: project.skills?.map((skill) => skill.id) || [],
       });
     } else {
       setEditingId(null);
@@ -95,10 +118,80 @@ const ProjectsAdmin = () => {
         is_published: true,
         sort_order: projects.length + 1,
         images: [],
+        skill_ids: [],
       });
     }
+    setSkillSearch('');
+    setNewSkillName('');
     setModalOpen(true);
   };
+
+  const toggleSkill = (skillId) => {
+    setForm((prev) => ({
+      ...prev,
+      skill_ids: prev.skill_ids.includes(skillId)
+        ? prev.skill_ids.filter((id) => id !== skillId)
+        : [...prev.skill_ids, skillId],
+    }));
+  };
+
+  const handleCreateSkill = async () => {
+    const name = newSkillName.trim();
+    if (!name) return;
+    if (!newSkillCategoryId) {
+      addToast('Pilih kategori skill terlebih dahulu', 'error');
+      return;
+    }
+
+    setCreatingSkill(true);
+    try {
+      const res = await api.post('/admin/skills', {
+        category_id: Number(newSkillCategoryId),
+        name,
+        is_published: true,
+        sort_order: 0,
+      });
+      const created = res.data.data;
+      setSkillCategories((prev) =>
+        prev.map((category) =>
+          category.id === created.category_id
+            ? { ...category, skills: [...(category.skills || []), created] }
+            : category
+        )
+      );
+      setForm((prev) => ({
+        ...prev,
+        skill_ids: [...prev.skill_ids, created.id],
+      }));
+      setNewSkillName('');
+      addToast(`Skill "${created.name}" berhasil ditambahkan`);
+    } catch (err) {
+      addToast(err.response?.data?.message || 'Gagal menambah skill', 'error');
+    } finally {
+      setCreatingSkill(false);
+    }
+  };
+
+  const filteredSkillCategories = React.useMemo(() => {
+    const query = skillSearch.trim().toLowerCase();
+    if (!query) return skillCategories;
+    return skillCategories
+      .map((category) => ({
+        ...category,
+        skills: (category.skills || []).filter((skill) =>
+          skill.name.toLowerCase().includes(query)
+        ),
+      }))
+      .filter((category) => category.skills.length > 0);
+  }, [skillCategories, skillSearch]);
+
+  const selectedSkills = React.useMemo(() => {
+    const skillMap = new Map();
+    skillCategories.forEach((category) => {
+      (category.skills || []).forEach((skill) => skillMap.set(skill.id, skill));
+    });
+    return (form.skill_ids || []).map((id) => skillMap.get(id)).filter(Boolean);
+  }, [skillCategories, form.skill_ids]);
 
   // Multi-upload handler
   const handleFilesUpload = async (e) => {
@@ -398,6 +491,129 @@ const ProjectsAdmin = () => {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500"
                 />
+              </div>
+
+              {/* Tech Stack Selector */}
+              <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-bold text-slate-200 uppercase tracking-wider block">
+                      Tech Stack / Bahasa & Tools
+                    </span>
+                    <span className="text-xs text-slate-400">
+                      Pilih dari master skills atau tambah teknologi baru.
+                    </span>
+                  </div>
+                  <div className="relative w-full sm:w-56">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+                    <input
+                      type="text"
+                      value={skillSearch}
+                      onChange={(e) => setSkillSearch(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') e.preventDefault();
+                      }}
+                      placeholder="Cari teknologi..."
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+
+                {selectedSkills.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedSkills.map((skill) => (
+                      <span
+                        key={skill.id}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold"
+                      >
+                        {skill.name}
+                        <button
+                          type="button"
+                          onClick={() => toggleSkill(skill.id)}
+                          className="text-blue-300/70 hover:text-white"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="max-h-56 overflow-y-auto space-y-3 pr-1">
+                  {filteredSkillCategories.length === 0 ? (
+                    <p className="text-xs text-slate-500">
+                      Tidak ada skill yang cocok. Tambahkan teknologi baru di bawah.
+                    </p>
+                  ) : (
+                    filteredSkillCategories.map((category) => (
+                      <div key={category.id}>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          {category.name}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(category.skills || []).map((skill) => {
+                            const isSelected = form.skill_ids.includes(skill.id);
+                            return (
+                              <button
+                                key={skill.id}
+                                type="button"
+                                onClick={() => toggleSkill(skill.id)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
+                                  isSelected
+                                    ? 'bg-blue-600 text-white border-blue-600'
+                                    : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
+                                }`}
+                              >
+                                {isSelected && <Check className="w-3 h-3" />}
+                                {skill.name}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-800">
+                  <input
+                    type="text"
+                    value={newSkillName}
+                    onChange={(e) => setNewSkillName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleCreateSkill();
+                      }
+                    }}
+                    placeholder="Tambah teknologi baru..."
+                    className="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                  />
+                  <select
+                    value={newSkillCategoryId}
+                    onChange={(e) => setNewSkillCategoryId(e.target.value)}
+                    className="sm:w-48 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-blue-500"
+                  >
+                    {skillCategories.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={handleCreateSkill}
+                    disabled={creatingSkill || !newSkillName.trim()}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold disabled:opacity-40"
+                  >
+                    {creatingSkill ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5" />
+                    )}
+                    Tambah
+                  </button>
+                </div>
               </div>
 
               {/* Multi-Upload Gallery & Image Ordering Section */}

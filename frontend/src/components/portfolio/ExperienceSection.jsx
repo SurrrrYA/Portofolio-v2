@@ -34,6 +34,26 @@ const ExperienceSection = ({ experiences }) => {
     return experiences.filter((e) => e.type === filterType);
   }, [experiences, filterType]);
 
+  const typeLabels = {
+    All: 'Semua Pengalaman',
+    Work: 'Pekerjaan',
+    Internship: 'Magang',
+    Freelance: 'Freelance',
+    Organization: 'Organisasi',
+  };
+
+  const typeOptions = React.useMemo(() => {
+    const types = Array.from(
+      new Set((experiences || []).map((item) => item.type).filter(Boolean))
+    );
+    const preferred = ['Work', 'Internship', 'Freelance', 'Organization'];
+    return [
+      'All',
+      ...preferred.filter((type) => types.includes(type)),
+      ...types.filter((type) => !preferred.includes(type)),
+    ];
+  }, [experiences]);
+
   // Show all items when filter is active (not 'All'), else limit
   const visibleItems = (showAll || filterType !== 'All')
     ? filtered
@@ -55,7 +75,7 @@ const ExperienceSection = ({ experiences }) => {
 
         {/* Filter Pills */}
         <div className="flex items-center justify-center gap-2 mt-6">
-          {['All', 'Work', 'Internship'].map((type) => {
+          {typeOptions.map((type) => {
             const isActive = filterType === type;
             return (
               <motion.button
@@ -77,7 +97,7 @@ const ExperienceSection = ({ experiences }) => {
                   />
                 )}
                 <span className="relative z-10">
-                  {type === 'All' ? 'Semua Pengalaman' : type}
+                  {typeLabels[type] || type}
                 </span>
               </motion.button>
             );

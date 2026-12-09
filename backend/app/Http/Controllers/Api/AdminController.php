@@ -154,6 +154,7 @@ class AdminController extends Controller
             'is_published' => 'boolean',
             'sort_order' => 'integer',
             'skill_ids' => 'nullable|array',
+            'skill_ids.*' => 'integer|exists:skills,id',
             'images' => 'nullable|array',
         ]);
 
@@ -213,6 +214,7 @@ class AdminController extends Controller
             'is_published' => 'boolean',
             'sort_order' => 'integer',
             'skill_ids' => 'nullable|array',
+            'skill_ids.*' => 'integer|exists:skills,id',
             'images' => 'nullable|array',
         ]);
 

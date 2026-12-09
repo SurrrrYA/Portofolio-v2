@@ -34,7 +34,7 @@ const ProjectsSection = ({ projects }) => {
         if (s.name) set.add(s.name);
       });
     });
-    return Array.from(set).slice(0, 6);
+    return Array.from(set);
   }, [projects]);
 
   const filteredProjects = React.useMemo(() => {

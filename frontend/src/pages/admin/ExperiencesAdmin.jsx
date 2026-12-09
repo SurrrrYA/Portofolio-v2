@@ -242,6 +242,7 @@ const ExperiencesAdmin = () => {
                   >
                     <option value="Work">Pekerjaan (Work)</option>
                     <option value="Internship">Magang (Internship)</option>
+                    <option value="Freelance">Freelance</option>
                     <option value="Organization">Organisasi / Volunteer</option>
                   </select>
                 </div>
