@@ -2,6 +2,13 @@
 
 ## Product Requirements Document (PRD)
 
+> **Catatan:** Dokumen ini adalah PRD awal. Untuk kondisi implementasi terkini, lihat:
+> - [`INFORMASI.md`](INFORMASI.md) — arsitektur, database, API
+> - [`PANDUAN.md`](PANDUAN.md) — instalasi & penggunaan
+> - [`DEPLOYMENT.md`](DEPLOYMENT.md) — deployment cPanel
+> - [`PROGRESS.md`](PROGRESS.md) — status pengerjaan
+> - [`CHANGELOG.md`](CHANGELOG.md) — riwayat perubahan
+
 **Nama proyek:** Personal Portfolio CMS\
 **Dokumen:** `porto.md`\
 **Versi:** 1.0\
