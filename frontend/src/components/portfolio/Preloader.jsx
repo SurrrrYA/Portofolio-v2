@@ -45,10 +45,8 @@ const Preloader = ({ name = 'Ardiansyah Surya Pratama' }) => {
           initial={{ opacity: 1 }}
           exit={{ y: '-100%', transition: { duration: 0.85, ease: easeOutExpo } }}
         >
-          <div className="absolute inset-0 opacity-60">
-            <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/20 blur-[110px]" />
-            <div className="absolute left-1/3 top-1/3 h-[320px] w-[320px] rounded-full bg-cyan-400/10 blur-[90px]" />
-            <div className="absolute bottom-1/4 right-1/4 h-[280px] w-[280px] rounded-full bg-violet-500/10 blur-[90px]" />
+          <div className="absolute inset-0 opacity-70">
+            <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[120px]" />
           </div>
 
           <motion.div
@@ -84,7 +82,7 @@ const Preloader = ({ name = 'Ardiansyah Surya Pratama' }) => {
             <div className="mt-8 flex items-center gap-3">
               <div className="h-1 w-44 overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-500"
+                  className="h-full rounded-full bg-blue-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>

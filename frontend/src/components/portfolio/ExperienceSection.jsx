@@ -93,7 +93,7 @@ const ExperienceSection = ({ experiences }) => {
         {/* Animated gradient line */}
         <motion.div
           aria-hidden="true"
-          className="absolute -left-[2px] top-0 h-full w-[2px] origin-top rounded-full bg-gradient-to-b from-blue-500 via-cyan-400 to-violet-500"
+          className="absolute -left-[2px] top-0 h-full w-[2px] origin-top rounded-full bg-blue-600 dark:bg-blue-500"
           style={{ scaleY: reduce ? 1 : lineScale }}
         />
 
@@ -113,7 +113,7 @@ const ExperienceSection = ({ experiences }) => {
               <span className="absolute -left-[35px] sm:-left-[43px] top-1 w-6 h-6 rounded-full bg-blue-500/30 animate-ping" />
             )}
 
-            <div className="card-shine p-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 backdrop-blur">
+            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 backdrop-blur">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
                   {item.type}

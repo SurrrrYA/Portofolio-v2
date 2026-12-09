@@ -13,7 +13,7 @@ const ScrollProgress = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-500 shadow-[0_0_12px_rgba(59,130,246,0.65)]"
+      className="fixed left-0 right-0 top-0 z-[70] h-[2px] origin-left bg-blue-600 dark:bg-blue-500"
       style={{ scaleX: reduce ? scrollYProgress : smoothProgress }}
     />
   );

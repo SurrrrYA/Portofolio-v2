@@ -51,7 +51,7 @@ const SkillsSection = ({ skillCategories }) => {
           <StaggerItem key={category.id} className="h-full">
             <TiltCard
               intensity={5}
-              className="p-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full backdrop-blur"
+              className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full backdrop-blur"
             >
               <div>
                 <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -90,7 +90,7 @@ const SkillsSection = ({ skillCategories }) => {
                             whileInView={{ width: `${percent}%` }}
                             viewport={{ once: false, amount: 0.35, margin: '0px 0px -40px 0px' }}
                             transition={{ duration: 1.05, ease: easeOutExpo, delay: 0.08 }}
-                            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-500"
+                            className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
                           />
                         </div>
                       </div>

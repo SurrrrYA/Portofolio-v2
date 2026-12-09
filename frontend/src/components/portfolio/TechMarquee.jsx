@@ -13,9 +13,9 @@ const TechMarquee = ({ items = [], speed = 28, className = '' }) => {
         {[...list, ...list].map((item, index) => (
           <span
             key={`${item}-${index}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-xs font-bold text-slate-700 shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
             {item}
           </span>
         ))}

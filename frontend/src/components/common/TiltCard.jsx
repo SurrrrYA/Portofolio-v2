@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -13,29 +12,21 @@ const TiltCard = ({
   children,
   className = '',
   intensity = 7,
-  glare = true,
   wrapperClassName = '',
   ...rest
 }) => {
   const reduce = useReducedMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
 
   const rotateX = useSpring(useTransform(py, [0, 1], [intensity, -intensity]), springSoft);
   const rotateY = useSpring(useTransform(px, [0, 1], [-intensity, intensity]), springSoft);
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(59, 130, 246, 0.16), transparent 45%)`;
 
   const handleMove = (event) => {
     if (reduce) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    px.set(x / rect.width);
-    py.set(y / rect.height);
-    mx.set(x);
-    my.set(y);
+    px.set((event.clientX - rect.left) / rect.width);
+    py.set((event.clientY - rect.top) / rect.height);
   };
 
   const handleLeave = () => {
@@ -63,13 +54,6 @@ const TiltCard = ({
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       >
         {children}
-        {glare && (
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{ background: spotlight }}
-          />
-        )}
       </motion.div>
     </div>
   );

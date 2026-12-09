@@ -75,7 +75,7 @@ const Navbar = ({ onStartTour, siteTitle }) => {
         >
           <span className="relative">
             {siteTitle ? siteTitle.split('|')[0].trim() : 'Ardiansyah Surya Pratama'}
-            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300 group-hover:w-full" />
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-blue-600 transition-all duration-300 group-hover:w-full dark:bg-blue-400" />
           </span>
         </a>
 
@@ -114,7 +114,7 @@ const Navbar = ({ onStartTour, siteTitle }) => {
           {onStartTour && (
             <button
               onClick={onStartTour}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-all shadow-sm btn-shine"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-all shadow-sm "
               title="Jalankan Interactive Guided Tour"
             >
               <Compass className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />

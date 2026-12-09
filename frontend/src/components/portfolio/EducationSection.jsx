@@ -25,7 +25,7 @@ const EducationSection = ({ educations }) => {
           <StaggerItem key={edu.id} className="h-full">
             <TiltCard
               intensity={5}
-              className="p-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full card-shine backdrop-blur"
+              className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full backdrop-blur"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">

@@ -27,7 +27,7 @@ const FloatingParticles = () => {
       {particles.map((particle) => (
         <span
           key={particle.id}
-          className="absolute rounded-full bg-blue-500/40 dark:bg-cyan-300/50 blur-[0.5px] particle-float"
+          className="absolute rounded-full bg-blue-500/30 dark:bg-blue-400/35 blur-[0.5px] particle-float"
           style={{
             left: particle.left,
             top: particle.top,
@@ -45,11 +45,8 @@ const FloatingParticles = () => {
 
 const AuroraBackground = () => (
   <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <div className="aurora-blob aurora-blob-1" />
-    <div className="aurora-blob aurora-blob-2" />
-    <div className="aurora-blob aurora-blob-3" />
-    <div className="aurora-blob aurora-blob-4" />
-    <div className="aurora-grid" />
+    <div className="ambient-glow" />
+    <div className="dot-grid" />
     <div className="aurora-noise" />
     <FloatingParticles />
   </div>

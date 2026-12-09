@@ -165,7 +165,7 @@ const ProjectsSection = ({ projects }) => {
           >
           <TiltCard
             intensity={5}
-            className="group relative flex h-full flex-col bg-white/95 dark:bg-slate-900/95 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow duration-300 card-shine backdrop-blur"
+            className="group relative flex h-full flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow duration-300 backdrop-blur"
           >
             {/* Project Thumbnail Image */}
             <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950">

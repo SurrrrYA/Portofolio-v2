@@ -28,23 +28,23 @@ const AboutSection = ({ profile, stats = {} }) => {
       suffix: '+',
       icon: FolderKanban,
       color: 'text-blue-600 dark:text-blue-400',
-      bg: 'bg-blue-50 dark:bg-blue-950/40',
+      bg: 'bg-slate-100 dark:bg-slate-800',
     },
     {
       label: 'Sertifikasi',
       value: stats.certificates ?? 0,
       suffix: '+',
       icon: Award,
-      color: 'text-amber-600 dark:text-amber-400',
-      bg: 'bg-amber-50 dark:bg-amber-950/40',
+      color: 'text-blue-600 dark:text-blue-400',
+      bg: 'bg-slate-100 dark:bg-slate-800',
     },
     {
       label: 'Pengalaman',
       value: stats.experiences ?? 0,
       suffix: '+',
       icon: Briefcase,
-      color: 'text-emerald-600 dark:text-emerald-400',
-      bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+      color: 'text-blue-600 dark:text-blue-400',
+      bg: 'bg-slate-100 dark:bg-slate-800',
     },
     ...(Number.isFinite(gpaNumber)
       ? [
@@ -54,8 +54,8 @@ const AboutSection = ({ profile, stats = {} }) => {
             suffix: gpaHasScale ? ' / 4.00' : '',
             decimals: 2,
             icon: GraduationCap,
-            color: 'text-violet-600 dark:text-violet-400',
-            bg: 'bg-violet-50 dark:bg-violet-950/40',
+            color: 'text-blue-600 dark:text-blue-400',
+            bg: 'bg-slate-100 dark:bg-slate-800',
           },
         ]
       : []),
@@ -102,7 +102,7 @@ const AboutSection = ({ profile, stats = {} }) => {
             <StaggerItem key={item.label}>
               <TiltCard
                 intensity={5}
-                className="h-full rounded-2xl border border-slate-200 bg-white/90 p-4 text-center shadow-sm backdrop-blur transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 sm:p-5"
+                className="h-full rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-5"
               >
                 <div
                   className={`mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
@@ -135,7 +135,7 @@ const AboutSection = ({ profile, stats = {} }) => {
           <Stagger className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3" stagger={0.1}>
             {highlights.map((item) => (
               <StaggerItem key={item}>
-                <div className="card-shine flex items-start gap-2.5 p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm card-hover-lift h-full">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm card-hover-lift h-full">
                   <CheckCircle className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold leading-snug">
                     {item}
@@ -155,7 +155,7 @@ const AboutSection = ({ profile, stats = {} }) => {
                 <StaggerItem key={pillar.title}>
                   <TiltCard
                     intensity={6}
-                    className="rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm backdrop-blur transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-blue-950/40 dark:text-blue-400">
                       <Icon className="h-5 w-5" />

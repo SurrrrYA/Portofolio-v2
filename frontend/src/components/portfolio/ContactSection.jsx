@@ -56,7 +56,7 @@ const ContactSection = ({ profile, socialLinks }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Info Cards */}
         <Reveal variant="left" className="lg:col-span-5 space-y-4">
-          <div className="card-shine p-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">
               Informasi Kontak
             </h3>
@@ -116,7 +116,7 @@ const ContactSection = ({ profile, socialLinks }) => {
 
         {/* Right Column: Interactive Form */}
         <Reveal variant="right" className="lg:col-span-7">
-          <div className="card-shine p-6 sm:p-8 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur">
             {success ? (
               <motion.div
                 className="relative py-12 text-center"
@@ -271,7 +271,7 @@ const ContactSection = ({ profile, socialLinks }) => {
                   <MagneticButton
                     type="submit"
                     disabled={loading}
-                    className="btn-shine w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-50"
+                    className="w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-50"
                   >
                     {loading ? (
                       <>

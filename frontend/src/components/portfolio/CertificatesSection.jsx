@@ -40,7 +40,7 @@ const CertificatesSection = ({ certificates }) => {
           <TiltCard
             onClick={() => setActiveCert(cert)}
             intensity={6}
-            className="p-6 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200 shadow-sm hover:shadow-md group cursor-pointer card-shine h-full backdrop-blur"
+            className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200 shadow-sm hover:shadow-md group cursor-pointer h-full backdrop-blur"
           >
             <div>
               <div className="flex items-center justify-between mb-4">

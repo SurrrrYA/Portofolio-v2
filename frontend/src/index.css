@@ -162,93 +162,44 @@
    Cinematic motion layer
    ============================================================ */
 
-/* Aurora background */
-.aurora-blob {
+/* Ambient background: one accent, no rainbow */
+.ambient-glow {
   position: absolute;
+  top: -18rem;
+  left: 50%;
+  width: 52rem;
+  height: 52rem;
+  transform: translateX(-50%);
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.26;
+  background: rgba(37, 99, 235, 0.1);
+  filter: blur(120px);
+  opacity: 0.9;
   will-change: transform;
+  animation: ambientDrift 18s ease-in-out infinite alternate;
 }
 
-.light .aurora-blob {
-  opacity: 0.16;
+.dark .ambient-glow {
+  background: rgba(59, 130, 246, 0.14);
 }
 
-.dark .aurora-blob {
-  opacity: 0.34;
+@keyframes ambientDrift {
+  from { transform: translateX(-50%) translate3d(0, 0, 0) scale(1); }
+  to { transform: translateX(-50%) translate3d(0, 2.5rem, 0) scale(1.08); }
 }
 
-.aurora-blob-1 {
-  top: -14rem;
-  left: -12rem;
-  width: 44rem;
-  height: 44rem;
-  background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.62), transparent 66%);
-  animation: auroraDrift1 22s ease-in-out infinite alternate;
-}
-
-.aurora-blob-2 {
-  top: -10rem;
-  right: -14rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.55), transparent 68%);
-  animation: auroraDrift2 26s ease-in-out infinite alternate;
-}
-
-.aurora-blob-3 {
-  bottom: -16rem;
-  left: 15%;
-  width: 38rem;
-  height: 38rem;
-  background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.48), transparent 68%);
-  animation: auroraDrift3 24s ease-in-out infinite alternate;
-}
-
-.aurora-blob-4 {
-  bottom: 5%;
-  right: 8%;
-  width: 30rem;
-  height: 30rem;
-  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.34), transparent 70%);
-  animation: auroraDrift4 28s ease-in-out infinite alternate;
-}
-
-@keyframes auroraDrift1 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(7rem, 4rem, 0) scale(1.16); }
-}
-
-@keyframes auroraDrift2 {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to { transform: translate3d(-6rem, 5rem, 0) scale(0.94); }
-}
-
-@keyframes auroraDrift3 {
-  from { transform: translate3d(0, 0, 0) scale(0.96); }
-  to { transform: translate3d(6rem, -5rem, 0) scale(1.12); }
-}
-
-@keyframes auroraDrift4 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-4rem, -6rem, 0) scale(1.1); }
-}
-
-.aurora-grid {
+.dot-grid {
   position: absolute;
   inset: 0;
   opacity: 0.5;
-  background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 74%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 74%);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
 }
 
-.dark .aurora-grid {
-  opacity: 0.34;
+.dark .dot-grid {
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
 }
 
 .aurora-noise {
@@ -276,25 +227,6 @@
   to { transform: translate3d(10px, -24px, 0); }
 }
 
-/* Gradient headline */
-.hero-gradient-text {
-  background-image: linear-gradient(110deg, #2563eb, #06b6d4, #7c3aed, #2563eb);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradientShift 7s ease-in-out infinite;
-}
-
-.dark .hero-gradient-text {
-  background-image: linear-gradient(110deg, #60a5fa, #22d3ee, #a78bfa, #60a5fa);
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
 /* Section heading accent */
 .section-heading {
   position: relative;
@@ -303,24 +235,15 @@
 .section-heading::after {
   content: '';
   display: block;
-  width: 76px;
-  height: 3px;
+  width: 56px;
+  height: 2px;
   margin: 14px auto 0;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #2563eb, #22d3ee, #8b5cf6);
-  box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
-  animation: headingGlow 3.4s ease-in-out infinite;
+  background: #2563eb;
 }
 
-@keyframes headingGlow {
-  0%, 100% {
-    opacity: 0.75;
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
-  }
-  50% {
-    opacity: 1;
-    box-shadow: 0 0 24px rgba(34, 211, 238, 0.6);
-  }
+.dark .section-heading::after {
+  background: #3b82f6;
 }
 
 /* Infinite tech marquee */
@@ -343,53 +266,6 @@
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
-}
-
-/* Card shine sweep */
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-shine::after {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -80%;
-  width: 45%;
-  height: 220%;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transform: rotate(24deg);
-  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dark .card-shine::after {
-  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.18), transparent);
-}
-
-.card-shine:hover::after {
-  left: 135%;
-}
-
-/* Button shine sweep */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
-  transform: translateX(-130%);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-shine:hover::before {
-  transform: translateX(130%);
 }
 
 /* Reusable animations */
@@ -434,19 +310,12 @@
 
 /* Reduced motion for the cinematic layer */
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob,
+  .ambient-glow,
   .particle-float,
-  .hero-gradient-text,
   .marquee-track,
   .animate-spin-slow,
   .animate-spin-slow-reverse,
-  .animate-fade-in,
-  .section-heading::after {
+  .animate-fade-in {
     animation: none !important;
-  }
-
-  .card-shine::after,
-  .btn-shine::before {
-    display: none !important;
   }
 }

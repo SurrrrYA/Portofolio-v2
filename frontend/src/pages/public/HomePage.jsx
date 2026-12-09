@@ -9,13 +9,16 @@ import CertificatesSection from '../../components/portfolio/CertificatesSection'
 import ExperienceSection from '../../components/portfolio/ExperienceSection';
 import EducationSection from '../../components/portfolio/EducationSection';
 import ContactSection from '../../components/portfolio/ContactSection';
-// Footer removed
+import Footer from '../../components/portfolio/Footer';
 import GuidedTour from '../../components/portfolio/GuidedTour';
 import AuroraBackground from '../../components/portfolio/AuroraBackground';
 import ScrollProgress from '../../components/portfolio/ScrollProgress';
 import CursorGlow from '../../components/portfolio/CursorGlow';
 import Preloader from '../../components/portfolio/Preloader';
-import { Compass, Loader2 } from 'lucide-react';
+import SectionRail from '../../components/portfolio/SectionRail';
+import ScrollToTop from '../../components/portfolio/ScrollToTop';
+import LoadingSkeleton from '../../components/portfolio/LoadingSkeleton';
+import { Compass } from 'lucide-react';
 
 const HomePage = () => {
   const [loading, setLoading] = useState(true);
@@ -91,18 +94,7 @@ const HomePage = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-100">
-        <div className="relative mb-5 flex h-16 w-16 items-center justify-center">
-          <span className="absolute inset-0 rounded-full border border-blue-500/30" />
-          <span className="absolute inset-0 animate-spin-slow rounded-full border-2 border-transparent border-t-blue-400" />
-          <Loader2 className="w-7 h-7 text-blue-500 animate-spin" />
-        </div>
-        <p className="text-sm font-semibold tracking-wide text-slate-400">
-          Memuat Portofolio...
-        </p>
-      </div>
-    );
+    return <LoadingSkeleton />;
   }
 
   return (
@@ -119,6 +111,7 @@ const HomePage = () => {
             onStartTour={handleStartTour}
             siteTitle={data.settings?.site_title}
           />
+          <SectionRail />
 
           {/* Main Content Sections */}
           <main>
@@ -147,10 +140,17 @@ const HomePage = () => {
             />
           </main>
 
+          <Footer
+            siteTitle={data.settings?.site_title}
+            socialLinks={data.socialLinks}
+          />
+
+          <ScrollToTop />
+
           {/* Floating Guided Tour Button */}
           <button
             onClick={handleStartTour}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-2xl shadow-blue-600/50 hover:scale-105 active:scale-95 transition-all relative"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-2xl shadow-blue-600/50 hover:scale-105 active:scale-95 transition-all"
             title="Buka Interaktif Tour"
           >
             <span className="absolute inset-0 rounded-full bg-blue-500/30 animate-ping" />

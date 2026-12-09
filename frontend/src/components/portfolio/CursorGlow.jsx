@@ -37,13 +37,8 @@ const CursorGlow = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[5] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[80px] dark:opacity-25"
-      style={{
-        x: springX,
-        y: springY,
-        background:
-          'radial-gradient(circle, rgba(59,130,246,0.55) 0%, rgba(34,211,238,0.18) 42%, transparent 72%)',
-      }}
+      className="pointer-events-none fixed left-0 top-0 z-[5] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[100px] dark:bg-blue-500/10"
+      style={{ x: springX, y: springY }}
     />
   );
 };

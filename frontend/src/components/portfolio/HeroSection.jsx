@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { Sparkles, MapPin, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Code2, MapPin, ShieldCheck, ArrowRight } from 'lucide-react';
 import MagneticButton from '../common/MagneticButton';
 import { easeOutExpo, springSoft } from '../../lib/motion';
 
@@ -123,7 +123,6 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
     >
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[130px] dark:bg-blue-500/15" />
-        <div className="absolute bottom-10 right-1/4 h-[320px] w-[320px] rounded-full bg-cyan-400/10 blur-[110px] dark:bg-cyan-400/10" />
       </div>
 
       <motion.div
@@ -141,7 +140,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
           {/* Status Badge */}
           <motion.div
             variants={heroItem}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 text-xs font-bold mb-6 shadow-sm backdrop-blur"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 text-xs font-bold mb-6 shadow-sm"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Terbuka untuk Peluang Karir & Proyek Baru</span>
@@ -171,7 +170,11 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
                 <motion.span
                   key={`${word}-${index}`}
                   variants={wordItem}
-                  className="hero-gradient-text inline-block will-change-transform"
+                  className={`inline-block will-change-transform ${
+                    index === words.length - 1
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-slate-900 dark:text-white'
+                  }`}
                 >
                   {word}
                   {index < words.length - 1 ? '\u00A0' : ''}
@@ -186,7 +189,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
             className="min-h-[2.5rem] mt-4 flex items-center justify-center md:justify-start"
           >
             <p className="text-sm sm:text-lg md:text-xl font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-blue-500 shrink-0 animate-pulse" />
+              <Code2 className="w-4 h-4 text-blue-500 shrink-0" />
               <span>{typedText}</span>
               <span className="w-0.5 h-5 bg-blue-500 animate-pulse ml-0.5" />
             </p>
@@ -218,7 +221,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
             <MagneticButton
               as="a"
               href="#projects-section"
-              className="btn-shine group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-colors"
             >
               <span>Lihat Proyek</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -227,7 +230,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
             <MagneticButton
               as="a"
               href="#contact-section"
-              className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm backdrop-blur"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm"
             >
               <span>Hubungi Saya</span>
             </MagneticButton>
@@ -257,7 +260,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
                       rel="noopener noreferrer"
                       whileHover={{ y: -3, scale: 1.05 }}
                       whileTap={{ scale: 0.96 }}
-                      className="p-2 rounded-lg bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200 dark:border-slate-800 transition-colors shadow-sm backdrop-blur"
+                      className="p-2 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200 dark:border-slate-800 transition-colors shadow-sm"
                       title={item.platform}
                     >
                       <span className="text-xs font-bold px-1">{item.platform}</span>
@@ -277,7 +280,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
           onMouseLeave={resetAvatar}
         >
           <motion.div
-            className="relative will-change-transform"
+            className="relative"
             style={{
               rotateX,
               rotateY,
@@ -289,8 +292,8 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
             <div className="absolute -inset-10 rounded-full bg-blue-500/20 blur-3xl dark:bg-blue-500/30" />
 
             {/* Rotating rings */}
-            <div className="pointer-events-none absolute -inset-7 rounded-full border border-dashed border-blue-400/40 animate-spin-slow" />
-            <div className="pointer-events-none absolute -inset-3 rounded-full border border-cyan-400/30 animate-spin-slow-reverse" />
+            <div className="pointer-events-none absolute -inset-7 rounded-full border border-dashed border-slate-300/70 animate-spin-slow dark:border-slate-700/80" />
+            <div className="pointer-events-none absolute -inset-3 rounded-full border border-blue-500/25 animate-spin-slow-reverse dark:border-blue-400/20" />
 
             {/* Top-left badge: Open to Work */}
             <motion.div
@@ -311,7 +314,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
                 className="w-full h-full object-cover object-center hover:scale-105 transition duration-500"
                 loading="eager"
               />
-              <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600/10 via-transparent to-cyan-400/10" />
+              <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/10" />
             </div>
 
             {/* Bottom-right badge: BNSP Certified */}
@@ -319,7 +322,7 @@ const HeroSection = ({ profile, settings, socialLinks }) => {
               style={{ z: 60 }}
               animate={reduce ? undefined : { y: [0, 5, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-              className="absolute -bottom-3 -right-2 z-10 bg-white/95 dark:bg-slate-900/95 border-2 border-blue-100 dark:border-blue-900 py-2 px-3.5 rounded-2xl shadow-xl flex items-center gap-2 backdrop-blur"
+              className="absolute -bottom-3 -right-2 z-10 bg-white dark:bg-slate-900 border-2 border-blue-100 dark:border-blue-900 py-2 px-3.5 rounded-2xl shadow-xl flex items-center gap-2"
             >
               <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
